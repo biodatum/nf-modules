@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these modules, please cite this repository and the tools each module wraps (see its meta.yml)."
+title: "Biodatum's Nextflow Bricks (nf-modules)"
+type: software
+authors:
+  - family-names: Vargas
+    given-names: Sergio
+repository-code: "https://github.com/biodatum/nf-modules"
+url: "https://biodatum.io"
+license: MIT

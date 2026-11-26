@@ -1,0 +1,11 @@
+.nf-test/
+.nf-test.log
+.nextflow/
+.nextflow.log*
+work/
+results/
+*.bam
+*.cram
+*.fastq.gz
+*.fq.gz
+*.vcf.gz

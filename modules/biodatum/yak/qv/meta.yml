@@ -1,0 +1,82 @@
+name: "yak_qv"
+description: Estimate the consensus quality value (QV) of a sequence or assembly from the k-mers of independent short reads
+keywords:
+  - assembly
+  - quality control
+  - kmer
+  - qv
+tools:
+  - "yak":
+      description: "Yet another k-mer analyzer"
+      homepage: "https://github.com/lh3/yak"
+      documentation: "https://github.com/lh3/yak/blob/master/README.md"
+      tool_dev_url: "https://github.com/lh3/yak"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map containing sample information
+          e.g. `[ id:'sample1' ]`
+    - fasta:
+        type: file
+        description: Sequences to evaluate (FASTA, optionally gzipped)
+        pattern: "*.{fa,fasta,fna,fa.gz,fasta.gz,fna.gz}"
+        ontologies: []
+    - yak:
+        type: file
+        description: k-mer table of independent short reads, built with `yak count`
+        pattern: "*.yak"
+        ontologies: []
+output:
+  qv:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - ${prefix}.qv.txt:
+          type: file
+          description: |
+            Tab-separated yak report. `QV` lines hold the raw and adjusted quality value (-1 means yak could not estimate it);
+            with `ext.args = '-p'` there is also one `SQ` line per sequence.
+          pattern: "*.qv.txt"
+          ontologies: []
+  log:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map containing sample information
+            e.g. `[ id:'sample1' ]`
+      - ${prefix}.qv.log:
+          type: file
+          description: yak messages, including warnings about QV calibration
+          pattern: "*.qv.log"
+          ontologies: []
+  versions_yak:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - yak:
+          type: string
+          description: The name of the tool
+      - yak version:
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - yak:
+          type: string
+          description: The name of the tool
+      - yak version:
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"
