@@ -2,17 +2,17 @@
 
 Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-core/modules](https://github.com/nf-core/modules) does not cover.
 
-> **Status: in preparation.** No module is released yet.
+> **Release v0.1.0.** Tested with conda/mamba.
 
 ## Principles
-- Conda first: every module carries its own `environment.yml` with exact pins. A container line is added only where a public image exists.
+- Conda first: every module carries its own `environment.yml` with exact pins. The `container` lines (public images, required by `nf-core` lint) are a convenience and have not been tested.
 - One tool per module, following the nf-core module layout so that `nf-core` tools can install them.
 - Fail loudly: strict shell options and output checks.
 - Tested with public data only.
 
 If a module already exists in nf-core, use that one.
 
-## Modules (v0.1, not yet tagged)
+## Modules
 | Module | Does | Tool version | Tool licence |
 |---|---|---|---|
 | `yak/qv` | k-mer consensus quality value of an assembly | yak 0.1 | MIT |
