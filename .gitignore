@@ -9,3 +9,4 @@ results/
 *.fastq.gz
 *.fq.gz
 *.vcf.gz
+.conda-cache/

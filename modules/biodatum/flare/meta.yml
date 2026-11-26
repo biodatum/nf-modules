@@ -1,0 +1,118 @@
+name: "flare"
+description: "Local ancestry inference with FLARE for one chromosome"
+keywords:
+  - ancestry
+  - local ancestry
+  - population genetics
+  - vcf
+tools:
+  - "flare":
+      description: "Fast local ancestry estimation"
+      homepage: "https://github.com/browning-lab/flare"
+      documentation: "https://github.com/browning-lab/flare#readme"
+      tool_dev_url: "https://github.com/browning-lab/flare"
+      doi: "10.1016/j.ajhg.2022.12.010"
+      licence:
+        - "Apache-2.0"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - query:
+        type: file
+        description: "Phased query genotypes"
+        pattern: "*.{vcf,vcf.gz}"
+        ontologies: []
+    - ref:
+        type: file
+        description: "Phased reference genotypes"
+        pattern: "*.{vcf,vcf.gz}"
+        ontologies: []
+    - ref_panel:
+        type: file
+        description: "Two columns: reference sample and panel"
+        pattern: "*"
+        ontologies: []
+    - plink_map:
+        type: file
+        description: "PLINK format genetic map"
+        pattern: "*.map"
+        ontologies: []
+    - query_samples:
+        type: file
+        description: "Query sample IDs to analyse, or [] for all"
+        pattern: "*"
+        ontologies: []
+  - flare_jar:
+      type: file
+      description: "flare.jar downloaded from https://faculty.washington.edu/browning/flare.jar (tested with 0.6.0, SHA-256 8c804341b555f302591b12cd72e870b1ca7849055d1dcd2b5cfa09b725bd9420; the URL is not versioned)"
+      pattern: "*.jar"
+      ontologies: []
+output:
+  ancestry:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}.anc.vcf.gz:
+          type: file
+          description: "Per-haplotype ancestry per marker"
+          pattern: "*.anc.vcf.gz"
+          ontologies: []
+  global_ancestry:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}.global.anc.gz:
+          type: file
+          description: "Ancestry proportions per sample"
+          pattern: "*.global.anc.gz"
+          ontologies: []
+  model:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}.model:
+          type: file
+          description: "Fitted model"
+          pattern: "*.model"
+          ontologies: []
+  log:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}.log:
+          type: file
+          description: "FLARE log"
+          pattern: "*.log"
+          ontologies: []
+  versions_flare:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - flare:
+          type: string
+          description: The name of the tool
+      - "(java -jar *.jar 2>&1 || true) | grep -m 1 -o \"version [0-9.]*\" | sed \"s/version //\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - flare:
+          type: string
+          description: The name of the tool
+      - "(java -jar *.jar 2>&1 || true) | grep -m 1 -o \"version [0-9.]*\" | sed \"s/version //\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

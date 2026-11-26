@@ -1,0 +1,51 @@
+nextflow_process {
+
+    name "Test Process CRAQ"
+    script "../main.nf"
+    process "CRAQ"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "craq"
+
+    test("bacteroides - fastq") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fasta/test1.contigs.fa.gz', checkIfExists: true) ]
+                input[1] = [ [ id:'ont' ], file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/nanopore/fastq/test.fastq.gz', checkIfExists: true), [] ]
+                input[2] = [ [ id:'illumina' ], [ file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fastq/test1_1.fastq.gz', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fastq/test1_2.fastq.gz', checkIfExists: true) ], [] ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert path(process.out.regional[0][1]).readLines().size() > 1
+            // empty BED files (e.g. no heterozygous sites) are listed by name only
+            assert snapshot(process.out.report, process.out.regional, process.out.aqi_bedgraph, process.out.regional_errors[0][1].collect { file(it).size() > 0 ? path(it) : file(it).name }, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("bacteroides - fastq - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fasta/test1.contigs.fa.gz', checkIfExists: true) ]
+                input[1] = [ [ id:'ont' ], file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/nanopore/fastq/test.fastq.gz', checkIfExists: true), [] ]
+                input[2] = [ [ id:'illumina' ], [ file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fastq/test1_1.fastq.gz', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fastq/test1_2.fastq.gz', checkIfExists: true) ], [] ]
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.report, process.out.regional, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+}

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: nf-core lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          activate-environment: nf-core
+          environment-file: .github/envs/nf-core.yml
+          auto-activate-base: false
+      - name: Lint all modules
+        shell: bash -el {0}
+        run: nf-core modules lint --all
+
+  test:
+    name: nf-test (conda)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      NXF_CONDA_CACHEDIR: ${{ github.workspace }}/.conda-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          activate-environment: nf-test
+          environment-file: .github/envs/nf-test.yml
+          auto-activate-base: false
+      - name: Cache module environments
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .conda-cache
+          key: conda-${{ runner.os }}-${{ hashFiles('modules/**/environment.yml') }}
+      - name: Run module tests
+        shell: bash -el {0}
+        # --ci: a test without a committed snapshot fails instead of creating one
+        run: nf-test test modules/biodatum --profile mamba --ci

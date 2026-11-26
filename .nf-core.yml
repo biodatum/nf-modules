@@ -1,2 +1,4 @@
 repository_type: modules
 org_path: biodatum
+container-registry:
+  - docker.io

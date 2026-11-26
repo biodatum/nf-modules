@@ -1,0 +1,6 @@
+name: nf-core
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - nf-core=4.2.2

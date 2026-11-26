@@ -1,0 +1,101 @@
+name: "inspector"
+description: "Evaluate a genome assembly from long reads: structural errors, small-scale errors and a read-based QV"
+keywords:
+  - assembly
+  - quality control
+  - long reads
+  - qv
+tools:
+  - "inspector":
+      description: "Reference-free long-read assembly evaluation"
+      homepage: "https://github.com/ChongLab/Inspector"
+      documentation: "https://github.com/ChongLab/Inspector#readme"
+      tool_dev_url: "https://github.com/ChongLab/Inspector"
+      doi: "10.1186/s13059-021-02527-4"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - contigs:
+        type: file
+        description: "Assembly (FASTA, optionally gzipped)"
+        pattern: "*.{fa,fasta,fna}{,.gz}"
+        ontologies: []
+    - reads:
+        type: file
+        description: "Long reads"
+        pattern: "*.{fastq,fq,fasta,fa}{,.gz}"
+        ontologies: []
+  - datatype:
+      type: string
+      description: "Read type: clr, hifi, nanopore or mixed"
+output:
+  summary:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/summary_statistics:
+          type: file
+          description: "Assembly and error summary"
+          pattern: "summary_statistics"
+          ontologies: []
+  structural_errors:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/structural_error.bed:
+          type: file
+          description: "Structural errors"
+          pattern: "*.bed"
+          ontologies: []
+  small_scale_errors:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/small_scale_error.bed:
+          type: file
+          description: "Small-scale errors"
+          pattern: "*.bed"
+          ontologies: []
+  log:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/Inspector.log:
+          type: file
+          description: "Inspector log"
+          pattern: "*.log"
+          ontologies: []
+  versions_inspector:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - inspector:
+          type: string
+          description: The name of the tool
+      - "inspector.py --version 2>&1 | sed \"s/.*_v//\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - inspector:
+          type: string
+          description: The name of the tool
+      - "inspector.py --version 2>&1 | sed \"s/.*_v//\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

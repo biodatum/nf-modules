@@ -1,0 +1,89 @@
+name: "samtools_cramtobam"
+description: "Convert CRAM to an indexed BAM and check that the record count is unchanged"
+keywords:
+  - cram
+  - bam
+  - conversion
+tools:
+  - "samtools":
+      description: "Tools for SAM, BAM and CRAM files"
+      homepage: "https://www.htslib.org/"
+      documentation: "https://www.htslib.org/doc/samtools.html"
+      tool_dev_url: "https://github.com/samtools/samtools"
+      doi: "10.1093/gigascience/giab008"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - cram:
+        type: file
+        description: "CRAM file"
+        pattern: "*.cram"
+        ontologies: []
+    - crai:
+        type: file
+        description: "CRAM index"
+        pattern: "*.crai"
+        ontologies: []
+  - - meta2:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - fasta:
+        type: file
+        description: "Reference FASTA"
+        pattern: "*.{fa,fasta,fna}"
+        ontologies: []
+    - fai:
+        type: file
+        description: "FASTA index"
+        pattern: "*.fai"
+        ontologies: []
+  - check_counts:
+      type: boolean
+      description: "Fail if BAM and CRAM record counts differ; set false when ext.args filters records"
+output:
+  bam:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}.bam:
+          type: file
+          description: "BAM file"
+          pattern: "*.bam"
+          ontologies: []
+      - ${prefix}.bam.bai:
+          type: file
+          description: "BAM index"
+          pattern: "*.bai"
+          ontologies: []
+  versions_samtools:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - samtools:
+          type: string
+          description: The name of the tool
+      - "samtools version | sed \"1!d;s/.* //\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - samtools:
+          type: string
+          description: The name of the tool
+      - "samtools version | sed \"1!d;s/.* //\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

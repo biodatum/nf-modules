@@ -1,0 +1,88 @@
+{
+    "one region": {
+        "content": [
+            "records: 2732",
+            "9551d5a91db87cd897f4294fa3c1dec7",
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_FETCHCRAMREGION",
+                        "samtools",
+                        "1.20"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:23:43.649019768",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "repeated and overlapping regions give each record once": {
+        "content": [
+            "records: 2732",
+            "9551d5a91db87cd897f4294fa3c1dec7",
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_FETCHCRAMREGION",
+                        "samtools",
+                        "1.20"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:23:47.090991805",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_FETCHCRAMREGION",
+                        "samtools",
+                        "1.20"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:24:09.003522775",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "contig regex and unmapped reads": {
+        "content": [
+            "records: 5644",
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_FETCHCRAMREGION",
+                        "samtools",
+                        "1.20"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:23:50.654460246",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}

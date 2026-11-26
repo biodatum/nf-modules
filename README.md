@@ -12,15 +12,31 @@ Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-co
 
 If a module already exists in nf-core, use that one.
 
-## Planned for v0.1
-| Module | Tool | Tool licence |
-|---|---|---|
-| `yleaf/predict` | Yleaf | GPL-3.0 |
-| `flare` | FLARE | Apache-2.0 |
-| `craq` | CRAQ | MIT |
-| `inspector` | Inspector | MIT |
-| `yak/qv` | yak | MIT |
-| `samtools/mapqdist`, `samtools/bamtocram`, `samtools/cramtobam`, `samtools/fetchcramregion` | samtools | MIT |
+## Modules (v0.1, not yet tagged)
+| Module | Does | Tool version | Tool licence |
+|---|---|---|---|
+| `yak/qv` | k-mer consensus quality value of an assembly | yak 0.1 | MIT |
+| `craq` | clipping-based assembly quality (AQI) | CRAQ 1.0.9 | MIT |
+| `inspector` | long-read assembly evaluation | Inspector 1.3.1 | MIT |
+| `flare` | local ancestry for one chromosome | FLARE 0.6.0 (jar supplied by the user), OpenJDK 23.0.2 | Apache-2.0 |
+| `samtools/mapqdist` | records by contig class, flags and mapping quality | samtools 1.20 | MIT |
+| `samtools/bamtocram` | lossless BAM to CRAM with record verification | samtools 1.20 | MIT |
+| `samtools/cramtobam` | CRAM to indexed BAM with record count check | samtools 1.20 | MIT |
+| `samtools/fetchcramregion` | regions of a remote CRAM/BAM into a small BAM | samtools 1.20 | MIT |
+| `yleaf/predict` | Y-chromosome haplogroup | planned | GPL-3.0 |
+
+## Install into a pipeline
+```
+nf-core modules --git-remote https://github.com/biodatum/nf-modules.git install <module>
+```
+(Not tested yet.)
+
+## Test
+```
+nf-test test modules/biodatum --profile mamba
+nf-core modules lint --all
+```
+Test data are public: nf-core/test-datasets at a pinned commit; the FLARE test also downloads `flare.jar` from its authors' (unversioned) URL and uses public 1000 Genomes sample identifiers as its reference panel.
 
 ## Layout
 ```

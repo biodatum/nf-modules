@@ -1,0 +1,78 @@
+{
+    "bacteroides - nanopore - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "summary_statistics:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "structural_error.bed:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_inspector": [
+                    [
+                        "INSPECTOR",
+                        "inspector",
+                        "1.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:36:26.968054517",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "bacteroides - nanopore": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "summary_statistics:md5,cd0fb547b6c2d717317cc50dd7ec7f2b"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "structural_error.bed:md5,fb76d5cea57430f2355ddcfac3d0d788"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "small_scale_error.bed:md5,8d19de332cccc24c06646148baaaa3bc"
+                ]
+            ],
+            {
+                "versions_inspector": [
+                    [
+                        "INSPECTOR",
+                        "inspector",
+                        "1.3.1"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:36:23.311750007",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}

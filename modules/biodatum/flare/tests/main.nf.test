@@ -1,0 +1,53 @@
+nextflow_process {
+
+    name "Test Process FLARE"
+    script "../main.nf"
+    process "FLARE"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "flare"
+
+    test("homo_sapiens - chr22") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/popgen/1000GP.chr22.vcf.gz', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/popgen/1000GP.chr22.vcf.gz', checkIfExists: true),
+                    file("${moduleTestDir}/ref_panel.tsv", checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genetic_map/genome.GRCh38.chr22.plink.map', checkIfExists: true),
+                    file("${moduleTestDir}/query_samples.txt", checkIfExists: true) ]
+                input[1] = file('https://faculty.washington.edu/browning/flare.jar', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.global_ancestry, path(process.out.ancestry[0][1]).linesGzip.findAll { !it.startsWith("##") }.toString().md5(), process.out.model, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("homo_sapiens - chr22 - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/popgen/1000GP.chr22.vcf.gz', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/popgen/1000GP.chr22.vcf.gz', checkIfExists: true),
+                    file("${moduleTestDir}/ref_panel.tsv", checkIfExists: true),
+                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genetic_map/genome.GRCh38.chr22.plink.map', checkIfExists: true),
+                    file("${moduleTestDir}/query_samples.txt", checkIfExists: true) ]
+                input[1] = file('https://faculty.washington.edu/browning/flare.jar', checkIfExists: true)
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.global_ancestry, process.out.model, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+}

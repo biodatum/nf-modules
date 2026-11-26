@@ -1,0 +1,129 @@
+name: "craq"
+description: "Assess assembly quality from clipped long and short reads (regional and structural errors, AQI)"
+keywords:
+  - assembly
+  - quality control
+  - aqi
+tools:
+  - "craq":
+      description: "Clipping information for Revealing Assembly Quality"
+      homepage: "https://github.com/JiaoLaboratory/CRAQ"
+      documentation: "https://github.com/JiaoLaboratory/CRAQ#readme"
+      tool_dev_url: "https://github.com/JiaoLaboratory/CRAQ"
+      licence:
+        - "MIT"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - fasta:
+        type: file
+        description: "Assembly (FASTA, optionally gzipped)"
+        pattern: "*.{fa,fasta,fna}{,.gz}"
+        ontologies: []
+  - - meta2:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - sms:
+        type: file
+        description: "Indexed BAM aligned to the assembly, or FASTQ file(s)"
+        pattern: "*.{bam,fastq,fq,fastq.gz,fq.gz}"
+        ontologies: []
+    - sms_index:
+        type: file
+        description: "BAM index, or [] for FASTQ"
+        pattern: "*.{bai,csi}"
+        ontologies: []
+  - - meta3:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - ngs:
+        type: file
+        description: "Indexed BAM aligned to the assembly, or FASTQ file(s)"
+        pattern: "*.{bam,fastq,fq,fastq.gz,fq.gz}"
+        ontologies: []
+    - ngs_index:
+        type: file
+        description: "BAM index, or [] for FASTQ"
+        pattern: "*.{bai,csi}"
+        ontologies: []
+output:
+  report:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/runAQI_out/out_final.Report:
+          type: file
+          description: "Genome summary; only sequences of at least 1 Mb"
+          pattern: "*.Report"
+          ontologies: []
+  regional:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/runAQI_out/out_regional.Report:
+          type: file
+          description: "Per-sequence results"
+          pattern: "*.Report"
+          ontologies: []
+  aqi_bedgraph:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/runAQI_out/out_regional.AQI.bdg:
+          type: file
+          description: "Windowed AQI"
+          pattern: "*.bdg"
+          ontologies: []
+  regional_errors:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/runAQI_out/locER_out/*.bed:
+          type: file
+          description: "Regional errors and heterozygous sites"
+          pattern: "*.bed"
+          ontologies: []
+  structural_errors:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/runAQI_out/strER_out/*.bed:
+          type: file
+          description: "Structural errors and heterozygous sites"
+          pattern: "*.bed"
+          ontologies: []
+  versions_craq:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - craq:
+          type: string
+          description: The name of the tool
+      - "(craq -h 2>&1 || true) | sed -n \"s/^CRAQ Version: *//p\" | tr -d \" \"":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - craq:
+          type: string
+          description: The name of the tool
+      - "(craq -h 2>&1 || true) | sed -n \"s/^CRAQ Version: *//p\" | tr -d \" \"":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

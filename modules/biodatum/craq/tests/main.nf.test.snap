@@ -1,0 +1,82 @@
+{
+    "bacteroides - fastq": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "out_final.Report:md5,bf733e57a144e1b29259e293de1a3380"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "out_regional.Report:md5,1dddd9ea257519f94083e196deabc45b"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "out_regional.AQI.bdg:md5,c08b2b44be9551df9fb19bb1373e1a6b"
+                ]
+            ],
+            [
+                "out_final.CRE.bed:md5,b989fc79e92c2ee25f3a9067fb9801c9",
+                "out_final.CRH.bed"
+            ],
+            {
+                "versions_craq": [
+                    [
+                        "CRAQ",
+                        "craq",
+                        "1.0.9-alpha"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:35:55.27792381",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "bacteroides - fastq - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "out_final.Report:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "out_regional.Report:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_craq": [
+                    [
+                        "CRAQ",
+                        "craq",
+                        "1.0.9-alpha"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:35:59.259693326",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}

@@ -1,0 +1,73 @@
+nextflow_process {
+
+    name "Test Process SAMTOOLS_MAPQDIST"
+    script "../main.nf"
+    process "SAMTOOLS_MAPQDIST"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "samtools"
+    tag "samtools/mapqdist"
+
+    test("homo_sapiens - bam") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/test.paired_end.sorted.bam.bai', checkIfExists: true) ]
+                input[1] = [ [:], [], [] ]
+                input[2] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def rows = path(process.out.tsv[0][1]).readLines()
+            assert rows[0].startsWith("contig_class")
+            assert rows.size() > 1
+            assert snapshot(process.out.tsv, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("homo_sapiens - cram") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram.crai', checkIfExists: true) ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def rows = path(process.out.tsv[0][1]).readLines()
+            assert rows[0].startsWith("contig_class")
+            assert rows.size() > 1
+            assert snapshot(process.out.tsv, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("homo_sapiens - bam - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/test.paired_end.sorted.bam', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/test.paired_end.sorted.bam.bai', checkIfExists: true) ]
+                input[1] = [ [:], [], [] ]
+                input[2] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.tsv, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+}

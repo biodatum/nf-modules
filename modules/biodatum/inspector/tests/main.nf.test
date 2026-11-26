@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process INSPECTOR"
+    script "../main.nf"
+    process "INSPECTOR"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "inspector"
+
+    test("bacteroides - nanopore") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fasta/test1.contigs.fa.gz', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/nanopore/fastq/test.fastq.gz', checkIfExists: true) ]
+                input[1] = 'nanopore'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert path(process.out.summary[0][1]).readLines().any { it.startsWith("QV") }
+            assert snapshot(process.out.summary, process.out.structural_errors, process.out.small_scale_errors, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("bacteroides - nanopore - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/illumina/fasta/test1.contigs.fa.gz', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/prokaryotes/bacteroides_fragilis/nanopore/fastq/test.fastq.gz', checkIfExists: true) ]
+                input[1] = 'nanopore'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.summary, process.out.structural_errors, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+}

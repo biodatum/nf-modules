@@ -1,0 +1,154 @@
+nextflow_process {
+
+    name "Test Process SAMTOOLS_FETCHCRAMREGION"
+    script "../main.nf"
+    process "SAMTOOLS_FETCHCRAMREGION"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "samtools"
+    tag "samtools/fetchcramregion"
+
+    test("one region") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', [ 'chr22:1000-3000' ] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = ''
+                input[3] = false
+                input[4] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def count = { path(process.out.log[0][1]).readLines().find { it.startsWith('records:') } }
+            assert snapshot(count(), bam(process.out.bam[0][1]).getReadsMD5(), process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("repeated and overlapping regions give each record once") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', [ 'chr22:1000-3000', 'chr22:1000-3000', 'chr22:2000-2500' ] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = ''
+                input[3] = false
+                input[4] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def count = { path(process.out.log[0][1]).readLines().find { it.startsWith('records:') } }
+            assert snapshot(count(), bam(process.out.bam[0][1]).getReadsMD5(), process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("contig regex and unmapped reads") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', [] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = '^chr22'
+                input[3] = true
+                input[4] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def count = { path(process.out.log[0][1]).readLines().find { it.startsWith('records:') } }
+            assert snapshot(count(), process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("unknown contig fails") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', [ 'chrNOPE:1-10' ] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = ''
+                input[3] = false
+                input[4] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("nothing selected fails") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', [] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = ''
+                input[3] = false
+                input[4] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+            assert process.errorReport.contains('ERROR: no region selected')
+        }
+    }
+
+    test("unreachable file fails") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/does_not_exist.cram', [ 'chr22:1-10' ] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = ''
+                input[3] = false
+                input[4] = 2
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+        }
+    }
+
+    test("stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'test' ], params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/cram/test.paired_end.sorted.cram', [ 'chr22:1000-3000' ] ]
+                input[1] = [ [ id:'genome' ], file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true), file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta.fai', checkIfExists: true) ]
+                input[2] = ''
+                input[3] = false
+                input[4] = 1
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.bam, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+}

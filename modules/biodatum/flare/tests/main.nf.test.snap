@@ -1,0 +1,71 @@
+{
+    "homo_sapiens - chr22": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.global.anc.gz:md5,1f97b59e9f00dd10a117064466737f53"
+                ]
+            ],
+            "222ab689318206d06ffec25a15458315",
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.model:md5,5c7081d03f43b5d4d37cf01faf38e651"
+                ]
+            ],
+            {
+                "versions_flare": [
+                    [
+                        "FLARE",
+                        "flare",
+                        "0.6.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:36:06.235584445",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo_sapiens - chr22 - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.global.anc.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.model:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_flare": [
+                    [
+                        "FLARE",
+                        "flare",
+                        "0.6.0"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:36:12.603701046",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}

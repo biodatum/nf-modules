@@ -1,0 +1,65 @@
+{
+    "homo_sapiens - bam": {
+        "content": [
+            "test.cram",
+            "test.cram.crai",
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.verify.txt:md5,e90b90c37900f1d4098dc61d37373548"
+                ]
+            ],
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_BAMTOCRAM",
+                        "samtools",
+                        "1.20"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:23:26.108813461",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "homo_sapiens - bam - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.cram:md5,d41d8cd98f00b204e9800998ecf8427e",
+                    "test.cram.crai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            [
+                [
+                    {
+                        "id": "test"
+                    },
+                    "test.verify.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_samtools": [
+                    [
+                        "SAMTOOLS_BAMTOCRAM",
+                        "samtools",
+                        "1.20"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T16:23:32.990967572",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}
