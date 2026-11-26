@@ -5,3 +5,4 @@ channels:
 dependencies:
   - nf-test=0.9.5
   - nextflow=26.04.0
+  - bcftools=1.22   # bin/fetch_test_data.sh

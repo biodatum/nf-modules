@@ -1,0 +1,97 @@
+name: "yleaf_predict"
+description: "Predict the human Y-chromosome haplogroup with Yleaf from BAM, CRAM or VCF"
+keywords:
+  - y chromosome
+  - haplogroup
+  - genealogy
+  - forensics
+tools:
+  - "yleaf":
+      description: "Human Y-chromosome haplogroup prediction"
+      homepage: "https://github.com/genid/Yleaf"
+      documentation: "https://github.com/genid/Yleaf#readme"
+      tool_dev_url: "https://github.com/genid/Yleaf"
+      licence:
+        - "GPL-3.0"
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - input:
+        type: file
+        description: "Alignments or variant calls (contig chrY)"
+        pattern: "*.{bam,cram,vcf,vcf.gz,bcf}"
+        ontologies: []
+    - index:
+        type: file
+        description: "Index of the input"
+        pattern: "*.{bai,crai,csi,tbi}"
+        ontologies: []
+  - - meta2:
+        type: map
+        description: |
+          Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+    - fasta:
+        type: file
+        description: "Reference with a contig named chrY, matching genome_build: chrY alone for VCF input; the alignment reference for CRAM"
+        pattern: "*.{fa,fasta,fna}{,.gz}"
+        ontologies: []
+  - genome_build:
+      type: string
+      description: "hg19, hg38 or t2t; empty for hg38"
+output:
+  prediction:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}/hg_prediction*.hg:
+          type: file
+          description: "Haplogroup prediction table(s)"
+          pattern: "*.hg"
+          ontologies: []
+  results:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}:
+          type: directory
+          description: "All Yleaf outputs"
+  log:
+    - - meta:
+          type: map
+          description: |
+            Groovy Map with sample information, e.g. `[ id:'sample1' ]`
+      - ${prefix}.yleaf.log:
+          type: file
+          description: "Yleaf messages"
+          pattern: "*.log"
+          ontologies: []
+  versions_yleaf:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - yleaf:
+          type: string
+          description: The name of the tool
+      - "python -c \"import importlib.metadata as m; print(m.version('yleaf'))\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: The name of the process
+      - yleaf:
+          type: string
+          description: The name of the tool
+      - "python -c \"import importlib.metadata as m; print(m.version('yleaf'))\"":
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

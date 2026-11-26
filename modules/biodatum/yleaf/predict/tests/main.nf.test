@@ -1,0 +1,54 @@
+nextflow_process {
+
+    name "Test Process YLEAF_PREDICT"
+    script "../main.nf"
+    process "YLEAF_PREDICT"
+    config "./nextflow.config"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "yleaf"
+    tag "yleaf/predict"
+
+    test("HG00096 - chrY window - vcf") {
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'HG00096' ], file((System.getenv('NFM_TESTDATA') ?: "${baseDir}/test_data") + '/yleaf/HG00096.chrY.window.vcf.gz', checkIfExists: true), file((System.getenv('NFM_TESTDATA') ?: "${baseDir}/test_data") + '/yleaf/HG00096.chrY.window.vcf.gz.tbi', checkIfExists: true) ]
+                input[1] = [ [ id:'chrY' ], file((System.getenv('NFM_TESTDATA') ?: "${baseDir}/test_data") + '/yleaf/chrY.fa.gz', checkIfExists: true) ]
+                input[2] = 'hg38'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def row = path(process.out.prediction[0][1]).readLines()[1].split("\t")
+            assert row[1].startsWith("R")
+            // many more markers than variant records at marker positions: reference inference is working
+            assert (row[4] as Integer) > 500
+            assert snapshot(process.out.prediction, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+
+    test("HG00096 - chrY window - stub") {
+
+        options "-stub"
+
+        when {
+            process {
+                """
+                input[0] = [ [ id:'HG00096' ], file((System.getenv('NFM_TESTDATA') ?: "${baseDir}/test_data") + '/yleaf/HG00096.chrY.window.vcf.gz', checkIfExists: true), file((System.getenv('NFM_TESTDATA') ?: "${baseDir}/test_data") + '/yleaf/HG00096.chrY.window.vcf.gz.tbi', checkIfExists: true) ]
+                input[1] = [ [ id:'chrY' ], file((System.getenv('NFM_TESTDATA') ?: "${baseDir}/test_data") + '/yleaf/chrY.fa.gz', checkIfExists: true) ]
+                input[2] = 'hg38'
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert snapshot(process.out.prediction, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+        }
+    }
+}

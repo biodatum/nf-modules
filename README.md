@@ -23,7 +23,7 @@ If a module already exists in nf-core, use that one.
 | `samtools/bamtocram` | lossless BAM to CRAM with record verification | samtools 1.20 | MIT |
 | `samtools/cramtobam` | CRAM to indexed BAM with record count check | samtools 1.20 | MIT |
 | `samtools/fetchcramregion` | regions of a remote CRAM/BAM into a small BAM | samtools 1.20 | MIT |
-| `yleaf/predict` | Y-chromosome haplogroup | planned | GPL-3.0 |
+| `yleaf/predict` | Y-chromosome haplogroup (BAM, CRAM or VCF) | Yleaf 4.1.6 | GPL-3.0 |
 
 ## Install into a pipeline
 ```
@@ -33,10 +33,11 @@ nf-core modules --git-remote https://github.com/biodatum/nf-modules.git install 
 
 ## Test
 ```
+bin/fetch_test_data.sh      # once; needs curl and bcftools (public data for yleaf/predict, into test_data/)
 nf-test test modules/biodatum --profile mamba
 nf-core modules lint --all
 ```
-Test data are public: nf-core/test-datasets at a pinned commit; the FLARE test also downloads `flare.jar` from its authors' (unversioned) URL and uses public 1000 Genomes sample identifiers as its reference panel.
+Test data are public: nf-core/test-datasets at a pinned commit; the FLARE test also downloads `flare.jar` from its authors' (unversioned) URL and uses public 1000 Genomes sample identifiers as its reference panel. The Yleaf test data (UCSC chromosome Y and a window of the public 1000 Genomes sample HG00096) are fetched by `bin/fetch_test_data.sh` and are not stored in the repository; set `NFM_TESTDATA` to keep them elsewhere.
 
 ## Layout
 ```

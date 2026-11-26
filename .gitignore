@@ -10,3 +10,4 @@ results/
 *.fq.gz
 *.vcf.gz
 .conda-cache/
+test_data/

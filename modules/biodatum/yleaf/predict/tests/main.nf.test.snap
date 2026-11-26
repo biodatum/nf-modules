@@ -1,0 +1,54 @@
+{
+    "HG00096 - chrY window - stub": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "HG00096"
+                    },
+                    "hg_prediction.hg:md5,d41d8cd98f00b204e9800998ecf8427e"
+                ]
+            ],
+            {
+                "versions_yleaf": [
+                    [
+                        "YLEAF_PREDICT",
+                        "yleaf",
+                        "4.1.6"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T17:05:16.839609166",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    },
+    "HG00096 - chrY window - vcf": {
+        "content": [
+            [
+                [
+                    {
+                        "id": "HG00096"
+                    },
+                    "hg_prediction.hg:md5,24e294ffd1e8711ef31060f063846781"
+                ]
+            ],
+            {
+                "versions_yleaf": [
+                    [
+                        "YLEAF_PREDICT",
+                        "yleaf",
+                        "4.1.6"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-11-26T17:05:13.289485469",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "26.04.0"
+        }
+    }
+}

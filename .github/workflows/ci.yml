@@ -48,6 +48,14 @@ jobs:
         with:
           path: .conda-cache
           key: conda-${{ runner.os }}-${{ hashFiles('modules/**/environment.yml') }}
+      - name: Cache fetched test data
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: test_data
+          key: testdata-${{ hashFiles('bin/fetch_test_data.sh') }}
+      - name: Fetch test data
+        shell: bash -el {0}
+        run: bin/fetch_test_data.sh
       - name: Run module tests
         shell: bash -el {0}
         # --ci: a test without a committed snapshot fails instead of creating one
