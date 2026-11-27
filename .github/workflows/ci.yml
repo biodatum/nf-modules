@@ -25,6 +25,8 @@ jobs:
           activate-environment: nf-core
           environment-file: .github/envs/nf-core.yml
           auto-activate-base: false
+      - name: Check lock files against pins
+        run: bin/check_locks.sh
       - name: Lint all modules
         shell: bash -el {0}
         run: nf-core modules lint --all

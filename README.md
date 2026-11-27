@@ -31,6 +31,14 @@ nf-core modules --git-remote https://github.com/biodatum/nf-modules.git install 
 ```
 (Not tested yet.)
 
+## Exact environments (lock files)
+Each module also has `.conda-lock/linux_amd64.txt`, an explicit list of every package (URL and MD5) solved from its `environment.yml` (linux-64 only). `main.nf` uses `environment.yml` by default. To build the locked environment:
+```
+mamba create -n <name> --file modules/biodatum/<module>/.conda-lock/linux_amd64.txt
+```
+or point the process to it in your pipeline config: `process { withName: 'YAK_QV' { conda = '<path>/.conda-lock/linux_amd64.txt' } }`.
+Regenerate after changing an `environment.yml`: `bin/update_locks.sh` (conda-lock 4.1.0).
+
 ## Test
 ```
 bin/fetch_test_data.sh      # once; needs curl and bcftools (public data for yleaf/predict, into test_data/)
