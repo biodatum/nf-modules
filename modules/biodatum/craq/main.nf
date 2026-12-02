@@ -1,3 +1,5 @@
+// Command line:
+//   craq -g <assembly.fa> -sms <long_reads> -ngs <short_reads> -t <cpus> -D <prefix> [args]   (a .gz assembly is first uncompressed with gzip -cd)
 process CRAQ {
     tag "${meta.id}"
     label 'process_high'

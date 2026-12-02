@@ -1,3 +1,5 @@
+// Command line:
+//   yak qv [args] -t <cpus> <kmers.yak> <assembly.fa> > <prefix>.qv.txt 2> <prefix>.qv.log
 process YAK_QV {
     tag "${meta.id}"
     label 'process_low'

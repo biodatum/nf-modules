@@ -1,3 +1,9 @@
+// Command line:
+//   samtools view -H <bam>   (@SQ names and lengths must match the .fai of the reference)
+//   samtools view --threads <cpus-1> [args] -O cram,version=3.0 -T <fasta> -o <prefix>.cram --write-index <bam>
+//   samtools flagstat --threads <cpus-1> <bam> > bam.flagstat
+//   samtools flagstat --threads <cpus-1> --input-fmt-option reference=<fasta> <prefix>.cram > cram.flagstat
+//   samtools view --threads <cpus-1> --input-fmt-option reference=<fasta> <bam|cram> | awk '<sort optional tags>' | md5sum   (the two must match)
 process SAMTOOLS_BAMTOCRAM {
     tag "${meta.id}"
     label 'process_medium'

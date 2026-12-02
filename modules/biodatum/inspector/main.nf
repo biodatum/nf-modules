@@ -1,3 +1,5 @@
+// Command line:
+//   inspector.py -c <contigs> -r <reads> --datatype <datatype> [args] -t <cpus> -o <prefix>
 process INSPECTOR {
     tag "${meta.id}"
     label 'process_high'

@@ -1,3 +1,5 @@
+// Command line:
+//   samtools view --threads <cpus-1> -F 4 [--reference <fasta>] [args] <alignment> | awk '<count by contig class, duplicate, supplementary, MAPQ bin>' | sort >> <prefix>.mapqdist.tsv
 process SAMTOOLS_MAPQDIST {
     tag "${meta.id}"
     label 'process_low'

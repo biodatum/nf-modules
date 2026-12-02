@@ -1,3 +1,5 @@
+// Command line:
+//   java -Xmx<mem>g -jar <flare.jar> ref=<ref> ref-panel=<ref_panel> gt=<query> map=<plink_map> [gt-samples=<file>] nthreads=<cpus> out=<prefix> [args]
 process FLARE {
     tag "${meta.id}"
     label 'process_medium'

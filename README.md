@@ -9,6 +9,7 @@ Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-co
 - One tool per module, following the nf-core module layout so that `nf-core` tools can install them.
 - Fail loudly: strict shell options and output checks.
 - Tested with public data only.
+- **Module rule (2026-12-02): every process carries its expected command line as a comment directly above it** (`// Command line:` followed by `//   ` lines). Write the main commands as one would type them: `<placeholders>` for inputs and values, `[...]` for optional parts, `[args]` for `task.ext.args` (`[args:<default>]` if the module has one); checks, logging and version lines are left out. Update it with every change to the script, then run `bin/check_command_comments.py` (it finds missing blocks and programs or flags the module does not use; it cannot tell whether the comment is complete).
 
 If a module already exists in nf-core, use that one.
 

@@ -1,3 +1,9 @@
+// Command line:
+//   samtools view -H -o header.sam '<url>'
+//   samtools view --threads <cpus-1> [args] -b -T <fasta> -M -L regions.bed -o mapped.part '<url>'
+//   samtools view --threads <cpus-1> [args] -b -T <fasta> -o unmapped.part '<url>' '*'   (if with_unmapped)
+//   samtools cat -o <prefix>.bam mapped.part unmapped.part
+//   samtools index <prefix>.bam
 process SAMTOOLS_FETCHCRAMREGION {
     tag "${meta.id}"
     label 'process_low'

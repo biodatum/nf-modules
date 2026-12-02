@@ -1,3 +1,7 @@
+// Command line:
+//   samtools view --threads <cpus-1> --input-fmt-option reference=<fasta> [args] -b -o <prefix>.bam <cram>
+//   samtools index -@ <cpus-1> <prefix>.bam
+//   samtools view -c --threads <cpus-1> <bam|cram>   (record counts must match, if check_counts)
 process SAMTOOLS_CRAMTOBAM {
     tag "${meta.id}"
     label 'process_medium'

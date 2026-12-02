@@ -1,3 +1,5 @@
+// Command line:
+//   Yleaf -bam|-cram|-vcf <input> --ref-fasta reference.full.fa -rg <build> -o <prefix> -t <cpus> --no-update-check -force [args]   (run through a copy of the package with its own config.txt)
 process YLEAF_PREDICT {
     tag "${meta.id}"
     label 'process_medium'
