@@ -9,9 +9,17 @@
                     "test.global.anc.gz:md5,1f97b59e9f00dd10a117064466737f53"
                 ]
             ],
-            "222ab689318206d06ffec25a15458315"
+            "222ab689318206d06ffec25a15458315",
+            {
+                "versions": [
+                    [
+                        "FLARE",
+                        "flare"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2026-12-21T18:40:02.459572676",
+        "timestamp": "2026-12-21T19:00:30.082771",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
@@ -26,9 +34,17 @@
                     },
                     "test.global.anc.gz:md5,68b329da9893e34099c7d8ad5cb9c940"
                 ]
-            ]
+            ],
+            {
+                "versions": [
+                    [
+                        "FLARE",
+                        "flare"
+                    ]
+                ]
+            }
         ],
-        "timestamp": "2026-12-21T18:40:09.41962961",
+        "timestamp": "2026-12-21T19:00:36.886479133",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
