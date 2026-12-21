@@ -1,3 +1,5 @@
+// Methods: Reads of the requested regions (and optionally the unmapped reads) were fetched directly from a remote CRAM or BAM file with samtools 1.20 (Danecek et
+//   al. 2021, GigaScience 10:giab008; doi:10.1093/gigascience/giab008), using the matching reference FASTA, and written to a small indexed BAM.
 // Command line:
 //   samtools view -H -o header.sam '<url>'
 //   samtools view --threads <cpus-1> [args] -b -T <fasta> -M -L regions.bed -o mapped.part '<url>'

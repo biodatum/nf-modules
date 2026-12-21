@@ -1,3 +1,6 @@
+// Methods: The BAM file was converted losslessly to CRAM 3.0 against the reference FASTA with samtools 1.20 (Danecek et al. 2021, GigaScience 10:giab008;
+//   doi:10.1093/gigascience/giab008). Sequence names and lengths were checked against the reference index, and the conversion was accepted only if
+//   flagstat counts and an md5 of all records (optional tags sorted) were identical before and after.
 // Command line:
 //   samtools view -H <bam>   (@SQ names and lengths must match the .fai of the reference)
 //   samtools view --threads <cpus-1> [args] -O cram,version=3.0 -T <fasta> -o <prefix>.cram --write-index <bam>

@@ -1,3 +1,6 @@
+// Methods: Assembly quality was evaluated against long reads with Inspector 1.3.1 (Chen et al. 2021, Genome Biology 22:201; doi:10.1186/s13059-021-02527-4):
+//   reads were mapped to the contigs, structural errors (at least 50 bp) and small-scale errors (substitutions, small indels) were called, and a read-
+//   based QV was derived. The data type setting (`--datatype`) matches the read technology.
 // Command line:
 //   inspector.py -c <contigs> -r <reads> --datatype <datatype> [args] -t <cpus> -o <prefix>
 process INSPECTOR {

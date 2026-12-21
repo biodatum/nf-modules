@@ -1,3 +1,6 @@
+// Methods: Assembly errors were identified from clipping information of mapped long and short reads with CRAQ 1.0.9 (github.com/JiaoLaboratory/CRAQ), which
+//   reports regional and structural error candidates and the assembly quality indices (AQI). Both long- and short-read libraries of the same individual
+//   were used; no journal reference is verified here, cite the CRAQ publication named in its repository.
 // Command line:
 //   craq -g <assembly.fa> -sms <long_reads> -ngs <short_reads> -t <cpus> -D <prefix> [args]   (a .gz assembly is first uncompressed with gzip -cd)
 process CRAQ {

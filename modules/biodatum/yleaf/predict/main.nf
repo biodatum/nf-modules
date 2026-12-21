@@ -1,3 +1,6 @@
+// Methods: The Y-chromosome haplogroup was predicted with Yleaf 4.1.6 (Ralf et al. 2018, Mol Biol Evol 35:1291; doi:10.1093/molbev/msy032) from a BAM, CRAM or
+//   VCF aligned to the stated reference build, with the base-quality, read-depth and base-majority thresholds given in the module arguments; the result is
+//   reported in the YFull, ISOGG and FTDNA trees. Citations should be checked against the Yleaf repository before release.
 // Command line:
 //   Yleaf -bam|-cram|-vcf <input> --ref-fasta reference.full.fa -rg <build> -o <prefix> -t <cpus> --no-update-check -force [args]   (run through a copy of the package with its own config.txt)
 process YLEAF_PREDICT {

@@ -1,3 +1,6 @@
+// Methods: Consensus quality (QV) of the assembly was estimated from the k-mers of independent short reads with yak 0.1 (`yak count`, then `yak qv`; Li H.,
+//   github.com/lh3/yak; no journal reference). Reported QV is the value adjusted for the k-mer coverage of the read set; the assembly and the reads must
+//   come from the same individual.
 // Command line:
 //   yak qv [args] -t <cpus> <kmers.yak> <assembly.fa> > <prefix>.qv.txt 2> <prefix>.qv.log
 process YAK_QV {

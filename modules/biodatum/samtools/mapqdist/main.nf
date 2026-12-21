@@ -1,3 +1,5 @@
+// Methods: Aligned records were counted by contig class, duplicate and supplementary flag and mapping-quality bin with samtools 1.20 (Danecek et al. 2021,
+//   GigaScience 10:giab008; doi:10.1093/gigascience/giab008) and awk; unmapped records (flag 4) were excluded.
 // Command line:
 //   samtools view --threads <cpus-1> -F 4 [--reference <fasta>] [args] <alignment> | awk '<count by contig class, duplicate, supplementary, MAPQ bin>' | sort >> <prefix>.mapqdist.tsv
 process SAMTOOLS_MAPQDIST {

@@ -1,3 +1,6 @@
+// Methods: Local ancestry was inferred for each chromosome with FLARE 0.6.0 (Browning et al. 2023, Am J Hum Genet 110:326; doi:10.1016/j.ajhg.2022.12.010) from
+//   phased genotypes of the study sample, a phased reference panel with known population labels and a genetic map (PLINK format). Run on OpenJDK 23.0.2
+//   with the memory and thread settings of the module.
 // Command line:
 //   java -Xmx<mem>g -jar <flare.jar> ref=<ref> ref-panel=<ref_panel> gt=<query> map=<plink_map> [gt-samples=<file>] nthreads=<cpus> out=<prefix> [args]
 process FLARE {

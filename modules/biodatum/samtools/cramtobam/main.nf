@@ -1,3 +1,5 @@
+// Methods: The CRAM file was converted to an indexed BAM against the reference FASTA with samtools 1.20 (Danecek et al. 2021, GigaScience 10:giab008;
+//   doi:10.1093/gigascience/giab008); the record counts of input and output were compared.
 // Command line:
 //   samtools view --threads <cpus-1> --input-fmt-option reference=<fasta> [args] -b -o <prefix>.bam <cram>
 //   samtools index -@ <cpus-1> <prefix>.bam
