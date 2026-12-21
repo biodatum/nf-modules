@@ -2,7 +2,7 @@
 
 Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-core/modules](https://github.com/nf-core/modules) does not cover.
 
-> **Release v0.1.0.** Tested with conda/mamba.
+> **Release v0.2.0.** Tested with conda/mamba. Changes since v0.1.0: a `// Methods:` paragraph in every module (rule in the README), `yleaf/predict` pins bcftools and samtools, corrected Inspector reference.
 
 ## Principles
 - Conda first: every module carries its own `environment.yml` with exact pins. The `container` lines (public images, required by `nf-core` lint) are a convenience and have not been tested.
