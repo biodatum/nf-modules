@@ -3,7 +3,7 @@ message: "If you use these modules, please cite this repository and the tools ea
 title: "Biodatum's Nextflow Bricks (nf-modules)"
 type: software
 version: 0.2.0
-date-released: 2026-11-26
+date-released: 2026-12-21
 authors:
   - family-names: Vargas
     given-names: Sergio
