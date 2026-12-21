@@ -25,7 +25,11 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out.global_ancestry, path(process.out.ancestry[0][1]).linesGzip.findAll { !it.startsWith("##") }.toString().md5(), process.out.model, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+            // the jar is downloaded from the authors' unversioned address (it is always the newest release): the model file and the version string change
+            // with the release, so they are checked for presence and shape, not by checksum; the ancestry results are snapshotted
+            assert snapshot(process.out.global_ancestry, path(process.out.ancestry[0][1]).linesGzip.findAll { !it.startsWith("##") }.toString().md5()).match()
+            assert path(process.out.model[0][1]).size() > 0
+            assert process.out.versions_flare[0][2] ==~ /0\.6\.\d+/
         }
     }
 
@@ -47,7 +51,8 @@ nextflow_process {
 
         then {
             assert process.success
-            assert snapshot(process.out.global_ancestry, process.out.model, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+            assert snapshot(process.out.global_ancestry).match()
+            assert process.out.versions_flare[0][2] ==~ /0\.6\.\d+/
         }
     }
 }
