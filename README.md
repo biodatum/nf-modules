@@ -37,7 +37,7 @@ Modules that ship a script (`variants/genotypegvcf`, `countlong`, `haplotypes`) 
 ```
 nf-core modules --git-remote https://github.com/biodatum/nf-modules.git install <module>
 ```
-(Not tested yet.)
+(Tested with the `variants/*` modules and nf-core/tools 4.2.2.)
 
 ## Exact environments (lock files)
 Each module also has `.conda-lock/linux_amd64.txt`, an explicit list of every package (URL and MD5) solved from its `environment.yml` (linux-64 only). `main.nf` uses `environment.yml` by default. To build the locked environment:
