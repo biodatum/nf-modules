@@ -1,9 +1,9 @@
 ---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nf-core/modules/master/modules/environment-schema.json
 channels:
   - conda-forge
   - bioconda
 dependencies:
-  - bioconda::yleaf=4.1.6
-  # pinned because the solver otherwise picks bcftools 1.5 / samtools 1.8 (built against OpenSSL 1.0, fails to start); versions of the lock file
   - bioconda::bcftools=1.25
   - bioconda::samtools=1.24
+  - bioconda::yleaf=4.1.6
