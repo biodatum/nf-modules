@@ -1,0 +1,63 @@
+name: variants_genotypegvcf
+description: Genotypes of listed sites from a single-sample GVCF, including homozygous-reference blocks
+keywords:
+  - variants
+  - rsid
+  - genotype
+tools:
+  - pysam:
+      description: pysam
+      licence:
+        - MIT
+      homepage: https://github.com/pysam-developers/pysam
+      identifier: biotools:pysam
+input:
+  - - meta:
+        type: map
+        description: e.g. [ id:'caffeine' ]
+    - sites:
+        type: file
+        description: "Headerless TSV: rsid, chrom, pos, ref, alt"
+        ontologies: []
+  - - gvcf:
+        type: file
+        description: Single-sample GVCF, bgzipped
+        ontologies: []
+    - tbi:
+        type: file
+        description: Tabix index of the GVCF
+        ontologies: []
+output:
+  genotypes:
+    - - meta:
+          type: map
+          description: Groovy Map, e.g. `[ id:'sample1' ]`
+      - ${prefix}.short.tsv:
+          type: file
+          description: "TSV: rsid, short_gt, dp, gq"
+          ontologies: []
+  versions_pysam:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - pysam:
+          type: string
+          description: Tool name
+      - python -c 'import pysam; print(pysam.__version__)':
+          type: eval
+          description: Expression giving the tool version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - pysam:
+          type: string
+          description: Tool name
+      - python -c 'import pysam; print(pysam.__version__)':
+          type: eval
+          description: Expression giving the tool version
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

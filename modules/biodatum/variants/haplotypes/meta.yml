@@ -1,0 +1,63 @@
+name: variants_haplotypes
+description: Haplotypes of grouped sites, counted over reads that span all sites of a group
+keywords:
+  - variants
+  - rsid
+  - genotype
+tools:
+  - pysam:
+      description: pysam
+      licence:
+        - MIT
+      homepage: https://github.com/pysam-developers/pysam
+      identifier: biotools:pysam
+input:
+  - - meta:
+        type: map
+        description: e.g. [ id:'caffeine' ]
+    - panel:
+        type: file
+        description: TSV with `rsid` and `haplotype_group` columns
+        ontologies: []
+    - sites:
+        type: file
+        description: "Headerless TSV: rsid, chrom, pos, ref, alt"
+        ontologies: []
+    - reads:
+        type: file
+        description: "TSV: read, rsid, allele"
+        ontologies: []
+output:
+  haplotypes:
+    - - meta:
+          type: map
+          description: Groovy Map, e.g. `[ id:'sample1' ]`
+      - ${prefix}.haplotypes.tsv:
+          type: file
+          description: TSV of haplotype read counts per group
+          ontologies: []
+  versions_pysam:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - pysam:
+          type: string
+          description: Tool name
+      - python -c 'import pysam; print(pysam.__version__)':
+          type: eval
+          description: Expression giving the tool version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - pysam:
+          type: string
+          description: Tool name
+      - python -c 'import pysam; print(pysam.__version__)':
+          type: eval
+          description: Expression giving the tool version
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

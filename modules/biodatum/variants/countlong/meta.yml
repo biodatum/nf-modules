@@ -1,0 +1,75 @@
+name: variants_countlong
+description: Allele counts per listed site in a long-read alignment, and the allele carried by each read
+keywords:
+  - variants
+  - rsid
+  - genotype
+tools:
+  - pysam:
+      description: pysam
+      licence:
+        - MIT
+      homepage: https://github.com/pysam-developers/pysam
+      identifier: biotools:pysam
+input:
+  - - meta:
+        type: map
+        description: e.g. [ id:'caffeine' ]
+    - sites:
+        type: file
+        description: "Headerless TSV: rsid, chrom, pos, ref, alt"
+        ontologies: []
+  - - aln:
+        type: file
+        description: BAM or CRAM
+        ontologies: []
+    - index:
+        type: file
+        description: bai or crai
+        ontologies: []
+  - fasta:
+      type: file
+      description: Reference of the CRAM; [] for BAM
+      ontologies: []
+output:
+  counts:
+    - - meta:
+          type: map
+          description: Groovy Map, e.g. `[ id:'sample1' ]`
+      - ${prefix}.long.tsv:
+          type: file
+          description: "TSV: rsid, long_ref, long_alt, long_other"
+          ontologies: []
+  reads:
+    - - meta:
+          type: map
+          description: Groovy Map, e.g. `[ id:'sample1' ]`
+      - ${prefix}.reads.tsv:
+          type: file
+          description: "TSV: read, rsid, allele"
+          ontologies: []
+  versions_pysam:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - pysam:
+          type: string
+          description: Tool name
+      - python -c 'import pysam; print(pysam.__version__)':
+          type: eval
+          description: Expression giving the tool version
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - pysam:
+          type: string
+          description: Tool name
+      - python -c 'import pysam; print(pysam.__version__)':
+          type: eval
+          description: Expression giving the tool version
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

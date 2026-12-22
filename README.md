@@ -1,6 +1,6 @@
 # nf-modules
 
-Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-core/modules](https://github.com/nf-core/modules) does not cover.
+Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-core/modules](https://github.com/nf-core/modules) does not cover, and our own single-step scripts that are useful outside the pipeline they were written for (documented input and output formats). Glue code stays in its workflow.
 
 > **Release v0.2.0.** Tested with conda/mamba. Changes since v0.1.0: a `// Methods:` paragraph in every module (rule in the README), `yleaf/predict` pins bcftools and samtools, corrected Inspector reference.
 
@@ -26,6 +26,12 @@ If a module already exists in nf-core, use that one.
 | `samtools/cramtobam` | CRAM to indexed BAM with record count check | samtools 1.20 | MIT |
 | `samtools/fetchcramregion` | regions of a remote CRAM/BAM into a small BAM | samtools 1.20 | MIT |
 | `yleaf/predict` | Y-chromosome haplogroup (BAM, CRAM or VCF) | Yleaf 4.1.6 | GPL-3.0 |
+| `variants/resolvesites` | positions and alleles of a list of rsIDs, taken from a local dbSNP VCF | GNU Awk 5.3.1 | GPL-3.0-or-later |
+| `variants/genotypegvcf` | genotypes of listed sites from a single-sample GVCF, including homozygous-reference blocks | pysam 0.23.3 | MIT |
+| `variants/countlong` | allele counts per listed site in a long-read alignment, and the allele carried by each read | pysam 0.23.3 | MIT |
+| `variants/haplotypes` | haplotypes of grouped sites, counted over reads that span all sites of a group | pysam 0.23.3 | MIT |
+
+Modules that ship a script (`variants/genotypegvcf`, `countlong`, `haplotypes`) need `nextflow.enable.moduleBinaries = true` in the pipeline config.
 
 ## Install into a pipeline
 ```

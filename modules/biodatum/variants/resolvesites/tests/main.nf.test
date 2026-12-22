@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process VARIANTS_RESOLVESITES"
+    script "../main.nf"
+    process "VARIANTS_RESOLVESITES"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "variants"
+    tag "variants/resolvesites"
+
+    test("synthetic sites") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], file("${projectDir}/tests/data/variants/demo.tsv", checkIfExists: true) ]
+                input[1] = file("${projectDir}/tests/data/variants/dbsnp.vcf", checkIfExists: true)
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.sites[0][1]).readLines().size() == 3 },
+                { assert path(process.out.sites[0][1]).readLines()[2] == "syn3\tchrT\t200\tAT\tA" },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("synthetic sites - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], [] ]
+                input[1] = []
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

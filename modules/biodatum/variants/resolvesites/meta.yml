@@ -1,0 +1,59 @@
+name: variants_resolvesites
+description: Positions and alleles of a list of rsIDs, taken from a local dbSNP VCF
+keywords:
+  - variants
+  - rsid
+  - genotype
+tools:
+  - gawk:
+      description: gawk
+      licence:
+        - GPL-3.0-or-later
+      homepage: https://www.gnu.org/software/gawk/
+      identifier: ""
+input:
+  - - meta:
+        type: map
+        description: e.g. [ id:'caffeine' ]
+    - panel:
+        type: file
+        description: TSV with a header line naming an `rsid` column; `#` lines are comments
+        ontologies: []
+  - dbsnp:
+      type: file
+      description: Uncompressed dbSNP VCF with rsIDs in the ID column
+      ontologies: []
+output:
+  sites:
+    - - meta:
+          type: map
+          description: Groovy Map, e.g. `[ id:'sample1' ]`
+      - ${prefix}.sites.tsv:
+          type: file
+          description: "Headerless TSV: rsid, chrom, pos, ref, alt"
+          ontologies: []
+  versions_gawk:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - gawk:
+          type: string
+          description: Tool name
+      - awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//':
+          type: eval
+          description: The expression to obtain the version of the tool
+topics:
+  versions:
+    - - ${task.process}:
+          type: string
+          description: Process name
+      - gawk:
+          type: string
+          description: Tool name
+      - awk -Wversion | sed '1!d; s/.*Awk //; s/,.*//':
+          type: eval
+          description: The expression to obtain the version of the tool
+authors:
+  - "@SergioVargasRamirez"
+maintainers:
+  - "@SergioVargasRamirez"

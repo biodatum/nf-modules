@@ -1,0 +1,46 @@
+nextflow_process {
+
+    name "Test Process VARIANTS_HAPLOTYPES"
+    script "../main.nf"
+    process "VARIANTS_HAPLOTYPES"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "variants"
+    tag "variants/haplotypes"
+
+    test("synthetic sites") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], file("${projectDir}/tests/data/variants/demo.tsv", checkIfExists: true), file("${projectDir}/tests/data/variants/demo.sites.tsv", checkIfExists: true), file("${projectDir}/tests/data/variants/demo.reads.tsv", checkIfExists: true) ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.haplotypes[0][1]).readLines().size() == 3 },
+                { assert path(process.out.haplotypes[0][1]).readLines().every { !it.contains("none_clean") } },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("synthetic sites - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], [], [], [] ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}

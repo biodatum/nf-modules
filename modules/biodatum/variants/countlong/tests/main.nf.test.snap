@@ -1,0 +1,116 @@
+{
+    "synthetic sites - stub": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.long.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.reads.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "2": [
+                    [
+                        "VARIANTS_COUNTLONG",
+                        "pysam",
+                        "0.23.3"
+                    ]
+                ],
+                "counts": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.long.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "reads": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.reads.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions_pysam": [
+                    [
+                        "VARIANTS_COUNTLONG",
+                        "pysam",
+                        "0.23.3"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T21:56:14.795321903",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.6"
+        }
+    },
+    "synthetic sites": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.long.tsv:md5,4e047d0ac6a9a820c02322b86ec8e7db"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.reads.tsv:md5,bd7a0c615b0e8b9dce3886c44b16f88c"
+                    ]
+                ],
+                "2": [
+                    [
+                        "VARIANTS_COUNTLONG",
+                        "pysam",
+                        "0.23.3"
+                    ]
+                ],
+                "counts": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.long.tsv:md5,4e047d0ac6a9a820c02322b86ec8e7db"
+                    ]
+                ],
+                "reads": [
+                    [
+                        {
+                            "id": "demo"
+                        },
+                        "demo.reads.tsv:md5,bd7a0c615b0e8b9dce3886c44b16f88c"
+                    ]
+                ],
+                "versions_pysam": [
+                    [
+                        "VARIANTS_COUNTLONG",
+                        "pysam",
+                        "0.23.3"
+                    ]
+                ]
+            }
+        ],
+        "timestamp": "2026-12-22T21:56:06.651942109",
+        "meta": {
+            "nf-test": "0.9.5",
+            "nextflow": "25.04.6"
+        }
+    }
+}

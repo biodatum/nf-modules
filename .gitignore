@@ -11,3 +11,5 @@ results/
 *.vcf.gz
 .conda-cache/
 test_data/
+# synthetic data used by the variants/* tests
+!tests/data/**

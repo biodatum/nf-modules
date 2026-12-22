@@ -1,0 +1,48 @@
+nextflow_process {
+
+    name "Test Process VARIANTS_GENOTYPEGVCF"
+    script "../main.nf"
+    process "VARIANTS_GENOTYPEGVCF"
+
+    tag "modules"
+    tag "modules_biodatum"
+    tag "variants"
+    tag "variants/genotypegvcf"
+
+    test("synthetic sites") {
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], file("${projectDir}/tests/data/variants/demo.sites.tsv", checkIfExists: true) ]
+                input[1] = [ file("${projectDir}/tests/data/variants/sample.g.vcf.gz", checkIfExists: true), file("${projectDir}/tests/data/variants/sample.g.vcf.gz.tbi", checkIfExists: true) ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert path(process.out.genotypes[0][1]).readLines().any { it.startsWith("syn2\tC/C") } },
+                { assert path(process.out.genotypes[0][1]).readLines().any { it.startsWith("syn3\tAT/A") } },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+
+    test("synthetic sites - stub") {
+        options "-stub"
+        when {
+            process {
+                """
+                input[0] = [ [ id:'demo' ], [] ]
+                input[1] = [ [], [] ]
+                """
+            }
+        }
+        then {
+            assertAll(
+                { assert process.success },
+                { assert snapshot(process.out).match() }
+            )
+        }
+    }
+}
