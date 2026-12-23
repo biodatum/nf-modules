@@ -62,3 +62,27 @@ jobs:
         shell: bash -el {0}
         # --ci: a test without a committed snapshot fails instead of creating one
         run: nf-test test modules/biodatum --profile mamba --ci
+
+  test-docker:
+    name: nf-test (docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb # v4.1.0
+        with:
+          miniforge-version: latest
+          activate-environment: nf-test
+          environment-file: .github/envs/nf-test.yml
+          auto-activate-base: false
+      - name: Cache fetched test data
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: test_data
+          key: testdata-${{ hashFiles('bin/fetch_test_data.sh') }}
+      - name: Fetch test data
+        shell: bash -el {0}
+        run: bin/fetch_test_data.sh
+      - name: Run module tests in the module containers
+        shell: bash -el {0}
+        run: nf-test test modules/biodatum --profile docker --ci
