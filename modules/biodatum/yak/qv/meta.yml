@@ -1,4 +1,4 @@
-name: "yak_qv"
+name: yak_qv
 description: Estimate the consensus quality value (QV) of a sequence or assembly from the k-mers of independent short reads
 keywords:
   - assembly
@@ -6,20 +6,18 @@ keywords:
   - kmer
   - qv
 tools:
-  - "yak":
-      description: "Yet another k-mer analyzer"
-      homepage: "https://github.com/lh3/yak"
-      documentation: "https://github.com/lh3/yak/blob/master/README.md"
-      tool_dev_url: "https://github.com/lh3/yak"
+  - yak:
+      description: Yet another k-mer analyzer
+      homepage: https://github.com/lh3/yak
+      documentation: https://github.com/lh3/yak/blob/master/README.md
+      tool_dev_url: https://github.com/lh3/yak
       licence:
-        - "MIT"
+        - MIT
       identifier: ""
 input:
   - - meta:
         type: map
-        description: |
-          Groovy Map containing sample information
-          e.g. `[ id:'sample1' ]`
+        description: Groovy Map with sample information, e.g. `[ id:'sample1' ]`
     - fasta:
         type: file
         description: Sequences to evaluate (FASTA, optionally gzipped)
@@ -34,12 +32,10 @@ output:
   qv:
     - - meta:
           type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1' ]`
+          description: Groovy Map with sample information, e.g. `[ id:'sample1' ]`
       - ${prefix}.qv.txt:
           type: file
-          description: |
+          description: |-
             Tab-separated yak report. `QV` lines hold the raw and adjusted quality value (-1 means yak could not estimate it);
             with `ext.args = '-p'` there is also one `SQ` line per sequence.
           pattern: "*.qv.txt"
@@ -47,9 +43,7 @@ output:
   log:
     - - meta:
           type: map
-          description: |
-            Groovy Map containing sample information
-            e.g. `[ id:'sample1' ]`
+          description: Groovy Map with sample information, e.g. `[ id:'sample1' ]`
       - ${prefix}.qv.log:
           type: file
           description: yak messages, including warnings about QV calibration

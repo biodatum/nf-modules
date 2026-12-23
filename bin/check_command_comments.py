@@ -31,6 +31,8 @@ for path in sorted(root.rglob("main.nf")):
         while start and lines[start - 1].startswith("//"):
             start -= 1
         block = lines[start:number]
+        # a module may keep its script in templates/
+        text = code + "".join((path.parent / "templates" / t).read_text() for t in re.findall(r"""^\s*template ['"]([^'"]+)['"]""", code, re.M))
         if HEADER not in block:
             problems.append(f"{name}: no '{HEADER}' block directly above the process")
             continue
@@ -41,11 +43,11 @@ for path in sorted(root.rglob("main.nf")):
             command = re.sub(r"\s{3}\(.*\)$", "", command)          # trailing note
             command = re.sub(r"<[^<>()]*>", " ", command)           # placeholders
             for flag in re.findall(r"(?<![\w.$/-])(--?[A-Za-z][\w-]*)", command):
-                if flag not in code:
+                if flag not in text:
                     problems.append(f"{name}: flag {flag} is not in the module")
             for part in re.split(r"\s\|\s|\s&&\s|;\s", re.sub(r"'[^']*'|\"[^\"]*\"", " ", command)):
                 words = part.split()
-                if words and re.match(r"[A-Za-z]", words[0]) and not re.search(rf"(?<![\w-]){re.escape(words[0])}(?![\w-])", code):
+                if words and re.match(r"[A-Za-z]", words[0]) and not re.search(rf"(?<![\w-]){re.escape(words[0])}(?![\w-])", text):
                     problems.append(f"{name}: program {words[0]} is not in the module")
 
 for problem in problems:

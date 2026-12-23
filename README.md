@@ -39,6 +39,9 @@ nf-core modules --git-remote https://github.com/biodatum/nf-modules.git install 
 ```
 (Tested with the `variants/*` modules and nf-core/tools 4.2.2.)
 
+## Generated modules
+`yak/qv` is written by the Biodatum pipeline builder from the tool definition that its tested pipelines run (`spec/tools/` there): change it there, not here. Its script is in `templates/`. Its tests also pass with Docker (`--profile docker`).
+
 ## Exact environments (lock files)
 Each module also has `.conda-lock/linux_amd64.txt`, an explicit list of every package (URL and MD5) solved from its `environment.yml` (linux-64 only). `main.nf` uses `environment.yml` by default. To build the locked environment:
 ```
