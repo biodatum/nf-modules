@@ -23,7 +23,10 @@ nextflow_process {
         then {
             assert process.success
             assert path(process.out.summary[0][1]).readLines().any { it.startsWith("QV") }
-            assert snapshot(process.out.summary, process.out.structural_errors, process.out.small_scale_errors, process.out.findAll { key, val -> key.startsWith("versions") }).match()
+            // the order of the rows in small_scale_error.bed differs between runs on different machines, so they are sorted first
+            def small = path(process.out.small_scale_errors[0][1]).readLines().sort(false)
+            assert small.size() > 1
+            assert snapshot(process.out.summary, process.out.structural_errors, small.join("\n").md5(), process.out.findAll { key, val -> key.startsWith("versions") }).match()
         }
     }
 

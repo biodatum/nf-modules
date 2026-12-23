@@ -1,3 +1,4 @@
+// Written by the Biodatum pipeline builder from spec/tools/yak_qv; change it there.
 // Methods: Consensus quality (QV) of the assembly was estimated from the k-mers of independent short reads with yak 0.1 (`yak count`, then `yak qv`; Li H.,
 //   github.com/lh3/yak; no journal reference). Reported QV is the value adjusted for the k-mer coverage of the read set; the assembly and the reads must
 //   come from the same individual.
@@ -24,20 +25,10 @@ process YAK_QV {
     task.ext.when == null || task.ext.when
 
     script:
-    def args = task.ext.args ?: ''
+    // without "def": the template has to see them
+    args = task.ext.args ?: ''
     prefix = task.ext.prefix ?: "${meta.id}"
-    // yak aborts on unreadable input; show its log before failing. The grep guards against a truncated report.
-    """
-    set -eo pipefail
-    yak qv \\
-        ${args} \\
-        -t ${task.cpus} \\
-        ${yak} \\
-        ${fasta} \\
-        > ${prefix}.qv.txt \\
-        2> ${prefix}.qv.log || { cat ${prefix}.qv.log >&2; exit 1; }
-    grep -q '^QV' ${prefix}.qv.txt
-    """
+    template 'yak_qv.sh'
 
     stub:
     prefix = task.ext.prefix ?: "${meta.id}"

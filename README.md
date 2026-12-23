@@ -2,7 +2,7 @@
 
 Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-core/modules](https://github.com/nf-core/modules) does not cover, and our own single-step scripts that are useful outside the pipeline they were written for (documented input and output formats). Glue code stays in its workflow.
 
-> **Release v0.3.0.** Tested with conda/mamba. Changes since v0.2.0: four `variants/*` modules (rsID positions, GVCF genotypes, long-read allele counts and haplotypes), tested with synthetic data.
+> **Release v0.4.0.** Every module passes `nf-core modules lint` and its tests with conda/mamba; `test-status.json` records what else was checked. Changes since v0.3.0: `yak/qv` and `craq` are generated from the Pipeline Builder, with known-answer tests that also pass with Docker.
 
 ## Principles
 - Conda first: every module carries its own `environment.yml` with exact pins. The `container` lines (public images, required by `nf-core` lint) are a convenience and have not been tested.
@@ -38,6 +38,9 @@ Modules that ship a script (`variants/genotypegvcf`, `countlong`, `haplotypes`) 
 nf-core modules --git-remote https://github.com/biodatum/nf-modules.git install <module>
 ```
 (Tested with the `variants/*` modules and nf-core/tools 4.2.2.)
+
+## Generated modules
+`yak/qv` and `craq` are written by the Biodatum pipeline builder from the tool definitions that its tested pipelines run (`spec/tools/` there): change them there, not here. Their scripts are in `templates/`. Their tests also pass with Docker (`--profile docker`).
 
 ## Exact environments (lock files)
 Each module also has `.conda-lock/linux_amd64.txt`, an explicit list of every package (URL and MD5) solved from its `environment.yml` (linux-64 only). `main.nf` uses `environment.yml` by default. To build the locked environment:
