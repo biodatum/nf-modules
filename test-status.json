@@ -12,7 +12,7 @@
     "flare": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -20,7 +20,7 @@
     "inspector": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -28,7 +28,7 @@
     "samtools/bamtocram": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -36,7 +36,7 @@
     "samtools/cramtobam": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -44,7 +44,7 @@
     "samtools/fetchcramregion": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -52,7 +52,7 @@
     "samtools/mapqdist": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -60,7 +60,7 @@
     "variants/countlong": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -68,7 +68,7 @@
     "variants/genotypegvcf": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -76,7 +76,7 @@
     "variants/haplotypes": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -84,7 +84,7 @@
     "variants/resolvesites": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false
@@ -100,7 +100,7 @@
     "yleaf/predict": {
       "lint": "pass",
       "conda": "pass",
-      "docker": null,
+      "docker": "pass",
       "singularity": null,
       "known_answer": null,
       "from_pipeline": false

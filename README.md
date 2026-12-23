@@ -2,7 +2,7 @@
 
 Biodatum's Nextflow Bricks: Nextflow DSL2 modules for genomics tools that [nf-core/modules](https://github.com/nf-core/modules) does not cover, and our own single-step scripts that are useful outside the pipeline they were written for (documented input and output formats). Glue code stays in its workflow.
 
-> **Release v0.4.0.** Every module passes `nf-core modules lint` and its tests with conda/mamba; `test-status.json` records what else was checked. Changes since v0.3.0: `yak/qv` and `craq` are generated from the Pipeline Builder, with known-answer tests that also pass with Docker.
+> **Release v0.4.0.** Every module passes `nf-core modules lint` and its tests with conda/mamba and, since 2026-12-23, with Docker (both run in CI); `test-status.json` records what else was checked. Changes since v0.3.0: `yak/qv` and `craq` are generated from the Pipeline Builder, with known-answer tests that also pass with Docker.
 
 ## Principles
 - Conda first: every module carries its own `environment.yml` with exact pins. The `container` lines (public images, required by `nf-core` lint) are a convenience and have not been tested.
