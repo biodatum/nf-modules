@@ -19,7 +19,7 @@
     },
     "inspector": {
       "lint": "pass",
-      "conda": "fail",
+      "conda": "pass",
       "docker": null,
       "singularity": null,
       "known_answer": null,

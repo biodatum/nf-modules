@@ -51,14 +51,7 @@
                     "structural_error.bed:md5,fb76d5cea57430f2355ddcfac3d0d788"
                 ]
             ],
-            [
-                [
-                    {
-                        "id": "test"
-                    },
-                    "small_scale_error.bed:md5,8d19de332cccc24c06646148baaaa3bc"
-                ]
-            ],
+            "81d3241a59297b6a17ecdbb88ca84d33",
             {
                 "versions_inspector": [
                     [
@@ -69,7 +62,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-11-26T16:36:23.311750007",
+        "timestamp": "2026-12-23T21:36:51.429391218",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.0"
